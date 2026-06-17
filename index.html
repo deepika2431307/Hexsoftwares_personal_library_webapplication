@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Book Library 📚</title>
+
+    <!-- Linking my CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===================== TOP NAVIGATION BAR ===================== -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="nav-icon">📚</span>
+            <span class="nav-title">MyLibrary</span>
+        </div>
+        <!-- nav links to switch between sections -->
+        <div class="nav-links">
+            <a href="#" class="nav-link active" data-section="library">My Books</a>
+            <a href="#" class="nav-link" data-section="add">Add Book</a>
+            <a href="#" class="nav-link" data-section="history">Borrow History</a>
+        </div>
+
+        <!-- little stats shown in nav -->
+        <div class="nav-stats">
+            <span id="totalBooks">0 books</span>
+        </div>
+    </nav>
+
+    <main class="app-container">
+        <section id="library" class="section active">
+
+            <!-- Hero area with a welcome message -->
+            <div class="hero-area">
+                <h1 class="hero-title">Your Personal Library</h1>
+                <p class="hero-sub">Track what you read, lend, and love.</p>
+            </div>
+
+            <!-- Search + Filter bar -->
+            <div class="controls-bar">
+                <!-- search input -->
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" placeholder="Search by title, author or genre..." />
+                </div>
+
+                <!--category dropdown -->
+                <div class="filter-group">
+                    <select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                        <option value="fiction">Fiction</option>
+                        <option value="non-fiction">Non-Fiction</option>
+                        <option value="science">Science</option>
+                        <option value="history">History</option>
+                        <option value="fantasy">Fantasy</option>
+                        <option value="biography">Biography</option>
+                        <option value="self-help">Self-Help</option>
+                        <option value="technology">Technology</option>
+                    </select>
+                </div>
+
+                <!-- status dropdown -->
+                <div class="filter-group">
+                    <select id="statusFilter">
+                        <option value="all">All Status</option>
+                        <option value="available">Available</option>
+                        <option value="borrowed">Borrowed</option>
+                        <option value="reading">Reading</option>
+                        <option value="finished">Finished</option>
+                    </select>
+                </div>
+
+                <!-- sort options -->
+                <div class="filter-group">
+                    <select id="sortBy">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="title">Title A-Z</option>
+                        <option value="author">Author A-Z</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Small stats row - shows how many books in each status -->
+            <div class="stats-row">
+                <div class="stat-card">
+                    <span class="stat-num" id="statTotal">0</span>
+                    <span class="stat-label">Total</span>
+                </div>
+                <div class="stat-card available">
+                    <span class="stat-num" id="statAvailable">0</span>
+                    <span class="stat-label">Available</span>
+                </div>
+                <div class="stat-card borrowed">
+                    <span class="stat-num" id="statBorrowed">0</span>
+                    <span class="stat-label">Borrowed</span>
+                </div>
+                <div class="stat-card reading">
+                    <span class="stat-num" id="statReading">0</span>
+                    <span class="stat-label">Reading</span>
+                </div>
+                <div class="stat-card finished">
+                    <span class="stat-num" id="statFinished">0</span>
+                    <span class="stat-label">Finished</span>
+                </div>
+            </div>
+
+            <!--Grid of book cards-->
+            <div class="books-grid" id="booksGrid">
+                <!-- empty state message shown when no books -->
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">📖</div>
+                    <h3>No books yet!</h3>
+                    <p>Start by adding your first book to the library.</p>
+                    <button class="btn-primary" onclick="goToSection('add')">Add a Book</button>
+                </div>
+            </div>
+        </section>
+
+
+        <!--ADD BOOK FORM-->
+        <section id="add" class="section">
+
+            <div class="form-page">
+                <div class="form-header">
+                    <h2>Add a New Book</h2>
+                    <p>Fill in the details below to add a book to your library.</p>
+                </div>
+
+                <form class="book-form" id="bookForm">
+
+                    <!--Book cover color picker-->
+                    <div class="form-group cover-picker-group">
+                        <label>Book Cover Color</label>
+                        <div class="cover-preview" id="coverPreview">
+                            <span id="coverEmoji">📚</span>
+                        </div>
+                        <div class="color-options">
+                            <!-- user picks a color for the book cover -->
+                            <div class="color-btn active" style="background:#e8734a;" data-color="#e8734a" data-emoji="📚"></div>
+                            <div class="color-btn" style="background:#4a90d9;" data-color="#4a90d9" data-emoji="📘"></div>
+                            <div class="color-btn" style="background:#7ac47f;" data-color="#7ac47f" data-emoji="📗"></div>
+                            <div class="color-btn" style="background:#d9a84a;" data-color="#d9a84a" data-emoji="📙"></div>
+                            <div class="color-btn" style="background:#c45c8e;" data-color="#c45c8e" data-emoji="📕"></div>
+                            <div class="color-btn" style="background:#7c5cbf;" data-color="#7c5cbf" data-emoji="📓"></div>
+                            <div class="color-btn" style="background:#5bbfb5;" data-color="#5bbfb5" data-emoji="📒"></div>
+                        </div>
+                    </div>
+
+                    <!-- Book title input -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bookTitle">Book Title *</label>
+                            <input type="text" id="bookTitle" placeholder="e.g. The Great Gatsby" required />
+                        </div>
+                        <!-- Author name input -->
+                        <div class="form-group">
+                            <label for="bookAuthor">Author *</label>
+                            <input type="text" id="bookAuthor" placeholder="e.g. F. Scott Fitzgerald" required />
+                        </div>
+                    </div>
+
+                    <!-- Genre-->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bookCategory">Category *</label>
+                            <select id="bookCategory" required>
+                                <option value="">Select a category</option>
+                                <option value="fiction">Fiction</option>
+                                <option value="non-fiction">Non-Fiction</option>
+                                <option value="science">Science</option>
+                                <option value="history">History</option>
+                                <option value="fantasy">Fantasy</option>
+                                <option value="biography">Biography</option>
+                                <option value="self-help">Self-Help</option>
+                                <option value="technology">Technology</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookYear">Published Year</label>
+                            <input type="number" id="bookYear" placeholder="e.g. 1925" min="1000" max="2025" />
+                        </div>
+                    </div>
+
+                    <!-- Pages-->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bookPages">Total Pages</label>
+                            <input type="number" id="bookPages" placeholder="e.g. 320" min="1" />
+                        </div>
+                        <div class="form-group full-width">
+    <label for="bookNotes">Notes / Review</label>
+    <textarea id="bookNotes" placeholder="Your thoughts about this book..." rows="3"></textarea>
+</div>
+                    </div>
+
+                    <!-- Status of the book -->
+                    <div class="form-group full-width">
+                        <label>Book Status</label>
+                        <div class="status-options">
+                            <label class="status-radio">
+                                <input type="radio" name="bookStatus" value="available" checked />
+                                <span class="status-tag available">Available</span>
+                            </label>
+                            <label class="status-radio">
+                                <input type="radio" name="bookStatus" value="reading" />
+                                <span class="status-tag reading">Currently Reading</span>
+                            </label>
+                            <label class="status-radio">
+                                <input type="radio" name="bookStatus" value="finished" />
+                                <span class="status-tag finished">Finished</span>
+                            </label>
+                            <label class="status-radio">
+                                <input type="radio" name="bookStatus" value="borrowed" />
+                                <span class="status-tag borrowed">Borrowed Out</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- if borrowed, who borrowed it? -->
+                    <div class="form-group full-width" id="borrowerGroup" style="display:none;">
+                        <label for="borrowerName">Borrowed By</label>
+                        <input type="text" id="borrowerName" placeholder="Enter name of borrower" />
+                    </div>
+
+                    <!-- form action buttons -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary" id="formSubmitBtn">
+                            Add to Library
+                        </button>
+                        <button type="button" class="btn-secondary" id="cancelEditBtn" style="display:none;" onclick="cancelEdit()">
+                            Cancel Edit
+                        </button>
+                    </div>
+
+                    <!-- hidden field to track if we're editing an existing book -->
+                    <input type="hidden" id="editingBookId" value="" />
+                </form>
+            </div>
+        </section>
+
+
+        <!--BORROW HISTORY-->
+        <section id="history" class="section">
+
+            <div class="history-header">
+                <h2>Borrowing History</h2>
+                <p>Track who has borrowed books from your library.</p>
+            </div>
+
+            <!-- Summary cards for borrowing stats -->
+            <div class="history-stats">
+                <div class="hstat-card">
+                    <span class="hstat-num" id="historyTotal">0</span>
+                    <span class="hstat-label">Total Borrows</span>
+                </div>
+                <div class="hstat-card active">
+                    <span class="hstat-num" id="historyActive">0</span>
+                    <span class="hstat-label">Currently Out</span>
+                </div>
+                <div class="hstat-card returned">
+                    <span class="hstat-num" id="historyReturned">0</span>
+                    <span class="hstat-label">Returned</span>
+                </div>
+            </div>
+
+            <!--the history table-->
+            <div class="history-table-wrap">
+                <div class="history-list" id="historyList">
+                    <!-- history entries filled by JS -->
+                    <div class="empty-state" id="emptyHistory">
+                        <div class="empty-icon">📋</div>
+                        <h3>No borrowing history yet!</h3>
+                        <p>When you mark a book as "Borrowed Out", it will appear here.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <!-- popup that shows when user clicks on a book card -->
+    <div class="modal-overlay" id="modalOverlay" style="display:none;">
+        <div class="modal-box">
+            <button class="modal-close" id="modalClose">✕</button>
+
+            <div class="modal-content" id="modalContent">
+            </div>
+        </div>
+    </div>
+
+
+    <!--TOAST NOTIFICATION-->
+    <!-- little popup at the bottom for success/error messages -->
+    <div class="toast" id="toast">
+        <span id="toastMsg">Book added!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
